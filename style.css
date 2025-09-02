@@ -1,0 +1,553 @@
+/* Import Google Font - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+:root {
+  /* School Theme (Dark) */
+  --text-color: #f3ebc5;
+  --subheading-color: #ccc6b2;
+  --placeholder-color: #ccc6b2;
+  --primary-color: #1A1D14; /* Changed from pure black to a dark gray-green for better logo contrast */
+  --secondary-color: #2e341c;
+  --secondary-hover-color: #3c4525;
+  --scrollbar-color: #ccc6b2;
+  --silver-color: #C0C0C0; /* Prata/Silver accent */
+  --accent-color-1: #94c8f2;
+  --accent-color-2: #f3ebc5;
+  --accent-color-3: #94c8f2;
+  --accent-color-4: #94c8f2;
+}
+body.light-theme {
+  /* School Theme (Light) */
+  --text-color: #4d4646; /* A warmer, more harmonious dark gray for text */
+  --subheading-color: #292424; /* A softer, near-black for titles */
+  --placeholder-color: #ccc6b2;
+  --primary-color: #d1c5c5; /* A more noticeable off-white, "almost gray" */
+  --secondary-color: #ffffff;
+  --secondary-hover-color: #e9e9e9; /* Darker hover for the new primary */
+  --scrollbar-color: #ccc6b2;
+  --silver-color: #A9A9A9; /* Darker silver for light theme contrast */
+  /* Overriding accent colors for better contrast on light background */
+  --accent-color-1: #82b3d9; /* A slightly darker blue */
+  --accent-color-2: #2e341c; /* Using the main text color for high contrast */
+  --accent-color-3: #82b3d9;
+  --accent-color-4: #82b3d9;
+}
+body {
+  color: var(--text-color);
+  background: var(--primary-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom text selection color for a branded feel */
+::selection {
+  background-color: var(--silver-color);
+  color: var(--primary-color);
+}
+.main-header {
+  /* ----- Header ----- */
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* Left spacer, Center content, Right spacer */
+  align-items: center;            /* centraliza verticalmente */
+  padding: 15px 40px; /* Added more horizontal breathing room */
+  /* Transparent effect with a gradient scrim and blur for readability */
+  background: linear-gradient(to bottom, var(--primary-color) 20%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.header-left {
+  grid-column: 1 / 2;
+  justify-self: start;
+}
+
+.header-center {
+  grid-column: 2 / 3;
+}
+
+.header-center img {
+  max-height: 115px; /* Larger logo */
+  width: auto;
+}
+.header-left img {
+  max-height: 140px; /* Larger logo for more prominence */
+  width: auto;
+}
+/* Add a filter to the logos to ensure they are visible on both themes */
+.main-header img {
+  /* This single rule works for both themes by using a CSS variable for the color */
+  -webkit-filter: drop-shadow(1px 1px 0 var(--subheading-color))
+    drop-shadow(-1px -1px 0 var(--subheading-color))
+    drop-shadow(1px -1px 0 var(--subheading-color))
+    drop-shadow(-1px 1px 0 var(--subheading-color));
+  filter: drop-shadow(1px 1px 0 var(--subheading-color))
+    drop-shadow(-1px -1px 0 var(--subheading-color))
+    drop-shadow(1px -1px 0 var(--subheading-color))
+    drop-shadow(-1px 1px 0 var(--subheading-color));
+  transition: filter 0.3s ease; /* Smooth transition for the shadow change */
+}
+
+.container {
+  /* ----- Main Content & Layout ----- */
+
+  height: 100vh;
+  /* This is the main scrolling area for all content above the prompt bar */
+  overflow-y: auto;
+  /* Add padding to prevent content from being hidden by the fixed header and footer */
+  padding-top: 190px; /* Increased space for the larger fixed header */
+  padding-bottom: 120px; /* Adjusted space for the fixed prompt bar */
+  scroll-behavior: smooth; /* For smooth programmatic scrolling */
+  scrollbar-color: var(--scrollbar-color) transparent;
+}
+
+/* Cross-browser scrollbar styling */
+.container::-webkit-scrollbar {
+  width: 8px;
+}
+.container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.container::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color);
+  border-radius: 4px;
+}
+
+.container :where(.app-header, .suggestions, .message, .prompt-wrapper) {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+  max-width: 990px;
+}
+.container .app-header {
+  margin-top: 2rem;
+}
+.app-header .heading {
+  width: fit-content;
+  /* Fluid font size using clamp() */
+  font-size: clamp(1.8rem, 0.94rem + 3.58vw, 3rem);
+  line-height: 1.4;
+  background: linear-gradient(to right, var(--accent-color-1), var(--silver-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.app-header .sub-heading {
+  font-size: clamp(1.5rem, 0.59rem + 3.8vw, 2.6rem);
+  margin-top: -5px;
+  color: var(--subheading-color);
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+.container .suggestions {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  margin-top: 4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+body.chats-active .container :where(.app-header, .suggestions) {
+  display: none;
+}
+.suggestions .suggestions-item {
+  cursor: pointer;
+  padding: clamp(1rem, 0.88rem + 0.5vw, 1.125rem); /* 16px to 18px */
+  width: clamp(12.5rem, 9.26rem + 6.71vw, 14.25rem); /* 200px to 228px */
+  flex-shrink: 0;
+  display: flex;
+  scroll-snap-align: center;
+  flex-direction: column;
+  align-items: flex-end;
+  border-radius: 12px;
+  justify-content: space-between;
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease;
+  opacity: 0; /* Set initial state for animation */
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+.suggestions .suggestions-item:hover,
+.suggestions .suggestions-item:focus-visible {
+  background: var(--secondary-hover-color);
+}
+
+
+/* Staggered animation delay for each card */
+.suggestions .suggestions-item:nth-child(1) { animation-delay: 0.1s; }
+.suggestions .suggestions-item:nth-child(2) { animation-delay: 0.2s; }
+.suggestions .suggestions-item:nth-child(3) { animation-delay: 0.3s; }
+.suggestions .suggestions-item:nth-child(4) { animation-delay: 0.4s; }
+
+.suggestions .suggestions-item .text {
+  font-size: 1.1rem;
+}
+.suggestions .suggestions-item .icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  font-size: 1.4rem;
+  margin-top: 35px;
+  align-self: flex-end;
+  align-items: center;
+  border-radius: 50%;
+  justify-content: center;
+  color: var(--accent-color-1);
+  background: var(--primary-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.container .chats-container {
+  /* ----- Chat Area ----- */
+  display: flex;
+  gap: clamp(0.9375rem, 2vw, 1.25rem); /* 15px to 20px */
+  flex-direction: column;
+  padding: 1rem 20px; /* Consistent padding */
+}
+.chats-container .message {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  opacity: 0; /* Initial state for animation */
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+.chats-container .message .avatar {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  border-radius: 50%;
+  padding: 6px;
+  margin-right: -7px;
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  border: 1px solid var(--silver-color);
+}
+.chats-container .message.loading .avatar {
+  animation: rotate 3s linear infinite;
+}
+
+/* ----- Animations ----- */
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* Animation for the upload spinner */
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Animation for suggestion cards appearing */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.chats-container .message .message-text {
+  padding: 3px 16px;
+  word-wrap: break-word;
+  white-space: pre-line;
+}
+
+.chats-container .bot-message {
+  margin: 9px auto;
+}
+/* Added a message bubble for bot responses for UI consistency */
+.chats-container .bot-message .message-text {
+  padding: 14px 18px; /* More internal padding */
+  background: var(--secondary-color);
+  border-radius: 3px 13px 13px 13px; /* Mirrored border-radius of user message */
+  transition: background-color 0.3s ease;
+  max-width: 75%;
+}
+.chats-container .bot-message .message-text p:only-child {
+  margin: 0; /* Remove default paragraph margin if it's the only element */
+}
+.chats-container .user-message {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.chats-container .user-message .message-text {
+  padding: 14px 18px; /* More internal padding */
+  max-width: 75%;
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease;
+  border-radius: 13px 13px 3px 13px;
+}
+.chats-container .user-message .img-attachment {
+  margin-top: -7px;
+  width: 50%;
+  border-radius: 13px 3px 13px 13px;
+}
+.chats-container .user-message .file-attachment {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px;
+  margin-top: -7px;
+  border-radius: 13px 3px 13px 13px;
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease;
+}
+.chats-container .user-message .file-attachment span {
+  color: var(--accent-color-1);
+}
+/* Use fixed positioning to lock the prompt bar to the bottom of the viewport. */
+.prompt-container {
+  /* ----- Prompt Input Bar ----- */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 10; /* Ensure it's on top of all other content */
+  width: 100%;
+  padding: 1rem 0;
+  background: var(--primary-color);
+  transition: background-color 0.3s ease;
+}
+.prompt-container .prompt-wrapper {
+  display: flex;
+  gap: 12px;
+  /* Alinha os itens na parte inferior para que os botões fiquem alinhados enquanto o textarea cresce */
+  align-items: flex-end;
+}
+.prompt-container :where(.prompt-form, .prompt-actions) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.prompt-container .prompt-form {
+  height: auto; /* Permite que o formulário cresça com o textarea */
+  width: 100%;
+  /* Um raio de borda que fica bom mesmo quando o formulário está mais alto */
+  border-radius: 30px;
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease;
+}
+/* Added a visible focus state for better accessibility and UX */
+.prompt-container .prompt-form:focus-within {
+  outline: 2px solid var(--silver-color);
+  outline-offset: 2px;
+}
+.prompt-form .prompt-input {
+  width: 100%;
+  /* Estilos para o textarea de crescimento automático */
+  padding: 17px 24px; /* Preenchimento vertical para centralizar o texto na visualização de linha única */
+  line-height: 1.4;
+  max-height: 25vh; /* Uma altura máxima sensata para evitar que ocupe a tela inteira */
+  overflow-y: auto; /* Mostra uma barra de rolagem se a altura máxima for atingida */
+  resize: none; /* Desabilita o redimensionamento manual pelo usuário */
+  background: none;
+  outline: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+.prompt-form .prompt-input::placeholder {
+  color: var(--placeholder-color);
+}
+.prompt-wrapper button {
+  width: 56px;
+  height: 56px; /* Altura fixa para corresponder à altura inicial do textarea */
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  border: none;
+  color: var(--text-color);
+  background: var(--secondary-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.prompt-wrapper :is(button:hover, button:focus-visible, #cancel-file-btn, .file-icon) {
+  background: var(--secondary-hover-color);
+}
+/* Adds tactile feedback on click */
+.prompt-wrapper button:active {
+  transform: scale(0.95);
+}
+.prompt-form .prompt-actions {
+  gap: 5px;
+  margin-right: 7px;
+}
+.prompt-wrapper .prompt-form :where(.file-upload-wrapper, button, img) {
+  position: relative;
+  height: 45px;
+  width: 45px;
+}
+.prompt-form .prompt-actions #send-prompt-btn {
+  color: #fff;
+  display: none;
+  background: var(--accent-color-1);
+}
+.prompt-form .prompt-input:valid~.prompt-actions #send-prompt-btn {
+  display: block;
+}
+.prompt-form #send-prompt-btn:hover,
+.prompt-form #send-prompt-btn:focus-visible {
+  background: #79b2e0; /* Darker shade of accent blue */
+}
+.prompt-form .file-upload-wrapper :where(button, img) {
+  /* --- File Upload Button Display Logic --- */
+  display: none;
+  border-radius: 50%;
+  object-fit: cover;
+  position: absolute;
+}
+.prompt-form .file-upload-wrapper.active #add-file-btn {
+  display: none;
+}
+.prompt-form .file-upload-wrapper #add-file-btn,
+.prompt-form .file-upload-wrapper.active.img-attached img,
+.prompt-form .file-upload-wrapper.active.file-attached .file-icon,
+.prompt-form .file-upload-wrapper.active:hover #cancel-file-btn {
+  display: block;
+}
+/* --- File Uploading State UI --- */
+.prompt-form .file-upload-wrapper.uploading::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 4px solid var(--secondary-hover-color);
+  border-top-color: var(--accent-color-1);
+  animation: spinner-rotate 0.8s linear infinite;
+}
+/* Hide other icons when the upload is in progress */
+.prompt-form .file-upload-wrapper.uploading > * {
+  visibility: hidden;
+}
+
+.prompt-form :is(#stop-response-btn:hover, #stop-response-btn:focus-visible, #cancel-file-btn) {
+  color: var(--accent-color-2); /* Use a bright color from the palette for warning/action */
+}
+.prompt-wrapper .prompt-form .file-icon {
+  color: var(--accent-color-1);
+}
+.prompt-form #stop-response-btn,
+body.bot-responding .prompt-form .file-upload-wrapper {
+  display: none;
+}
+body.bot-responding .prompt-form #stop-response-btn {
+  display: block;
+}
+.prompt-container .disclaimer-text {
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 16px 20px 0;
+  color: var(--placeholder-color);
+  transition: color 0.3s ease;
+}
+
+/* ----- Media Queries ----- */
+/* Responsive media query code for small screens */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 10px 25px;
+  }
+  .container {
+    padding-top: 120px; /* Adjust padding for smaller header */
+    padding-bottom: 110px; /* Adjust for smaller prompt bar */
+  }
+  .container .app-header {
+    margin-top: 1.5rem; /* Reduce vertical space */
+  }
+  .container .suggestions {
+    margin-top: 3rem; /* Reduce vertical space */
+  }
+  .header-left img { max-height: 90px; } /* Reduced logo size for tablets */
+  .header-center img {
+    max-height: 80px;
+  }
+  /* The rules for padding, font-size, and gap have been replaced with clamp() in the base styles. */
+
+  .chats-container .bot-message {
+    margin: 4px auto;
+  }
+  .prompt-container .prompt-wrapper {
+    gap: 8px;
+  }
+  .prompt-container button {
+    width: 53px;
+    height: 53px;
+  }
+  .prompt-form :is(.file-upload-wrapper, button, img) {
+    height: 42px;
+    width: 42px;
+  }
+  .prompt-form .prompt-input {
+    padding: 15px 20px;
+  }
+  .prompt-wrapper.hide-controls :where(#theme-toggle-btn, #delete-chats-btn) {
+    display: none;
+  }
+  /* Make cancel button visible on touch devices instead of only on hover */
+  .prompt-form .file-upload-wrapper.active #cancel-file-btn {
+    display: block;
+  }
+}
+
+/* Responsive media query code for extra small screens */
+@media (max-width: 480px) {
+  .main-header {
+    padding: 10px 20px;
+  }
+  .container {
+    padding-top: 105px; /* Further adjust padding for smallest header */
+    padding-bottom: 100px;
+  }
+  .container .app-header {
+    margin-top: 1rem; /* Further reduce vertical space */
+  }
+  .container .suggestions {
+    margin-top: 2.5rem;
+  }
+  .suggestions .suggestions-item .text {
+    font-size: 1rem; /* Slightly smaller text on cards for small screens */
+  }
+  .header-left img {
+    max-height: 75px; /* Further reduced logo size for phones */
+  }
+  .header-center img {
+    max-height: 65px; /* Further reduced logo size for phones */
+  }
+  .chats-container .user-message .message-text {
+    max-width: 85%;
+  }
+  .chats-container .bot-message .message-text,
+  .chats-container .user-message .message-text {
+    padding: 12px 16px; /* Reduce bubble padding */
+  }
+  .prompt-container .prompt-wrapper {
+    gap: 5px; /* Tighter prompt controls */
+  }
+}
+
+/* Accessibility: Turn off animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .suggestions-item,
+  .chats-container .message,
+  .chats-container .message.loading .avatar {
+    animation: none;
+    opacity: 1; /* Ensure animated elements are visible */
+  }
+}

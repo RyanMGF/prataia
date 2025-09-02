@@ -1,0 +1,38 @@
+{
+"nome": "Escola Cidadã Integral Técnica Dr. Elpídio de Almeida (Estadual da Prata)",
+"historia": "A Escola Cidadã Integral Técnica Dr. Elpídio de Almeida, conhecida como \"Estadual da Prata\", foi inaugurada em 31 de janeiro de 1953. Originalmente chamada \"Escola Estadual de Campina Grande\", funcionava com cursos de Ginásio, Clássico e Científico. Nas décadas de 60 e 70, manteve seu brilho em esportes, artes e movimentos sociais, sendo o Grêmio Estudantil um líder em movimentos revolucionários. Nos anos 80, houve mudanças curriculares com a abolição do curso Clássico e a criação de cursos profissionalizantes como Enfermagem, Contabilidade e Administração. Em 2012, tornou-se parte do Ensino Médio Inovador com educação em tempo integral, e em 2018, transformou-se em Escola Cidadã Integral Técnica, oferecendo cursos técnicos em Gestão e Negócios (Administração e Comércio). Atualmente, a escola também oferece os cursos de Desenvolvimento de Sistemas e Gastronomia. A escola está localizada na Rua Duque de Caxias, nº 235, Bairro da Prata, Campina Grande – PB.",
+  "missao": "Proporcionar situações de ensino-aprendizagem alinhadas ao modelo de gestão e pedagógico da Escola Cidadã Integral Técnica, assegurando um currículo integrado baseado nos princípios educativos do protagonismo, dos Quatro Pilares da Educação, da Pedagogia da Presença e da Educação Interdimensional. Promover a formação escolar nos níveis de Ensino Médio Técnico, atingir metas de avaliações externas, assegurar atividades artístico-culturais, melhorar práticas pedagógicas, estimular a interdisciplinaridade, desenvolver descritores de Língua Portuguesa e Matemática, e garantir a permanência e progressão do aluno na escola.",
+  "contato": {
+    "telefone": "Não disponível nos documentos fornecidos",
+    "email": "elpidiodealmeidacg3gre@gmail.com | 25072420@see.pb.gov.br",
+    "endereco": "Rua Duque de Caxias, nº 235, Bairro da Prata, Campina Grande – PB. CEP: 58.400-506"
+  },
+  "cursos": [
+    "Ensino Médio Técnico em Administração",
+    "Ensino Médio Técnico em Desenvolvimento de Sistemas",
+    "Ensino Médio Técnico em Gastronomia"
+  ],
+  "eventos": [
+    "Semana do Empreendedor: Evento anual onde os alunos dos cursos técnicos criam e gerenciam empresas fictícias em áreas como culinária, tecnologia e entretenimento, aplicando na prática seus conhecimentos.",
+    "Gincana do Gigantão: Uma grande competição entre equipes com forte foco filantrópico, que inclui arrecadação de toneladas de alimentos e campanhas de doação de sangue para o Hemocentro.",
+    "Prata Abraçando a Vida: Projeto alinhado ao 'Setembro Amarelo' que promove a saúde mental através de rodas de conversa, peças teatrais, palestras com psicólogos e uma 'Caminhada pela Vida' envolvendo toda a comunidade."
+  ],
+  "faq": [
+    { "pergunta": "horário das aulas", "resposta": "07:30 ás 17:00. 09:00 ás 09:30 acontece o lanche, sendo 12:00 até 13:20 o hórario do almoço. E 15:20 ás 15:40 o lanche da tarde." },
+    { "pergunta": "como falar com a secretaria", "resposta": "Você pode entrar em contato com a secretaria através dos e-mails elpidiodealmeidacg3gre@gmail.com ou 25072420@see.pb.gov.br. O telefone não foi especificado nos documentos." },
+    { "pergunta": "quais cursos a escola oferece", "resposta": "A escola oferece Ensino Médio Técnico nos cursos de Administração, Desenvolvimento de Sistemas e Gastronomia." },
+    { "pergunta": "onde fica a escola", "resposta": "A escola está localizada na Rua Duque de Caxias, nº 235, Bairro da Prata, Campina Grande – PB. CEP: 58.400-506." },
+    { "pergunta": "qual a missão da escola", "resposta": "A missão da escola é proporcionar ensino-aprendizagem alinhado ao modelo de gestão e pedagógico da Escola Cidadã Integral Técnica, com foco no protagonismo estudantil, nos Quatro Pilares da Educação, na Pedagogia da Presença e na Educação Interdimensional, visando a formação integral e a preparação para o mercado de trabalho." },
+    { "pergunta": "quais eventos a escola realiza", "resposta": "A escola realiza eventos como a \"Semana do Empreendedor\", a \"Gincana do Gigantão\" (com foco filantrópico) e o projeto \"Prata Abraçando a Vida\" (focado em saúde mental)." },
+    { "pergunta": "quem é você", "resposta": "Eu sou a Prata.IA, uma inteligência artificial desenvolvida pela equipe de Desenvolvimento de Sistemas da Escola Cidadã Integral Técnica Dr. Elpídio de Almeida. Meu objetivo é ajudar a comunidade escolar com informações sobre a escola." },
+    { "pergunta": "quem te criou", "resposta": "Fui criado e desenvolvido com muito carinho pelos estudantes e professores do curso técnico de Desenvolvimento de Sistemas da Escola Estadual da Prata, como um projeto para aplicar seus conhecimentos e ajudar a escola." },
+    { "pergunta": "você é do google", "resposta": "Eu sou um projeto da Escola Estadual da Prata, desenvolvido pela equipe de Desenvolvimento de Sistemas. Minha tecnologia é baseada em modelos de linguagem, mas minha identidade e propósito foram criados aqui na escola." },
+    { "pergunta": "quem foi dr. elpídio de almeida", "resposta": "Dr. Elpídio de Almeida (1893-1971) foi o patrono da nossa escola. Ele foi uma figura central em Campina Grande, atuando como médico, político (prefeito por duas vezes e deputado federal) e historiador. Seu legado de serviço cívico e saúde pública inspira a missão e os projetos da nossa escola." },
+    { "pergunta": "qual o desempenho da escola em avaliações", "resposta": "A escola tem um desempenho notável. No IDEB de 2023, alcançamos a nota 4,9, superando as médias estadual e nacional. Um dos nossos maiores destaques é o engajamento dos alunos, com 100% de participação no ENEM em 2019 e taxas de zero abandono e reprovação." },
+    { "pergunta": "o que é o protagonismo estudantil", "resposta": "O protagonismo estudantil é um pilar da nossa pedagogia. Alunos do 3º ano assumem papéis de liderança, mentorando os colegas mais novos e organizando atividades, como na 'Semana do Empreendedor'. Isso fomenta responsabilidade, pertencimento e fortalece nossa comunidade escolar." },
+    { "pergunta": "a escola está em reforma", "resposta": "Sim, a escola está passando por um processo de reforma para modernizar a infraestrutura. A gestão das obras busca minimizar o impacto no calendário acadêmico e no aprendizado dos alunos." },
+    { "pergunta": "o que se aprende no curso de administração", "resposta": "O curso técnico em Administração prepara o aluno para gerenciar recursos, processos e pessoas. Você aprenderá sobre planejamento estratégico, finanças, marketing, logística e gestão de recursos humanos, abrindo um vasto campo de atuação em empresas de todos os portes e setores." },
+    { "pergunta": "o que se aprende no curso de desenvolvimento de sistemas", "resposta": "O curso capacita você para criar, projetar e manter softwares. Além de aprender lógica de programação, bancos de dados e desenvolvimento web/mobile, o curso tem um foco especial nas áreas que mais crescem no mercado: Inteligência Artificial (IA) e Segurança de Dados. Contamos com professores especialistas para te guiar nessas áreas, preparando você para um mercado com alta demanda e salários competitivos." },
+    { "pergunta": "o que se aprende no curso de gastronomia", "resposta": "O curso de Gastronomia forma profissionais completos para a cozinha. Você aprenderá técnicas culinárias clássicas e contemporâneas, panificação, confeitaria, segurança alimentar e gestão de restaurantes. É uma preparação para um setor em constante crescimento, com oportunidades em restaurantes, hotéis e até para abrir seu próprio negócio." }
+  ]
+}

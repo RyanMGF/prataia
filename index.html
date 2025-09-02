@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prata.IA</title>
+    <!-- Linking Google Fonts For Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@32,400,0,0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+  <div class="header-left">
+  <a href="#" onclick="location.reload(); return false;">
+    <img src="prataia.png" alt="Prata.IA" class="logo-text">
+    </a>
+  </div>
+
+  <div class="header-center">
+    <img src="BRASAO-Photoroom.png" alt="Logo da Escola" class="school-logo">
+  </div>
+  </header>
+
+    <!-- App Container -->
+    <div class="container">
+      <!-- App Header -->
+      <header class="app-header">
+        <h1 class="heading">Ola! Como vai? Eu sou Prata.IA!</h1>
+        <h4 class="sub-heading">Como posso te ajudar hoje?</h4>
+      </header>
+      <!-- Suggestions List -->
+      <ul class="suggestions">
+            <li class="suggestions-item">
+                <span class="text">Quem é você?</span>
+                <span class="icon material-symbols-rounded">schedule</span>
+            </li>
+            <li class="suggestions-item">
+                <span class="text">Quais cursos a escola oferece?</span>
+                <span class="icon material-symbols-rounded">school</span>
+            </li>
+            <li class="suggestions-item">
+                <span class="text">Onde fica a escola?</span>
+                <span class="icon material-symbols-rounded">location_on</span>
+            </li>
+            <li class="suggestions-item">
+                <span class="text">Qual o desempenho da escola em avaliações</span>
+                <span class="icon material-symbols-rounded">history_edu</span>
+            </li>
+        </ul>
+      <!-- Chats -->
+      <div class="chats-container">
+        <div class="message bot-message"> <img class="avatar" src="logo.png">
+      </div>
+      <!-- Prompt Input -->
+      <div class="prompt-container">
+        <div class="prompt-wrapper">
+          <form action="#" class="prompt-form">
+            <input type="text" placeholder="Pergunte a Prata.IA!" class="prompt-input" required />
+            
+            <div class="prompt-actions">
+              <!-- File Upload Wrapper -->
+              <div class="file-upload-wrapper">
+                <img src="" class="file-preview" />
+                <input id="file-input" type="file" accept="image/*, .pdf, .txt, .csv" hidden />
+                <button type="button" class="file-icon material-symbols-rounded">description</button>
+                <button id="cancel-file-btn" type="button" class="material-symbols-rounded">close</button>
+                <button id="add-file-btn" type="button" class="material-symbols-rounded">attach_file</button>
+              </div>
+              
+              <!-- Send Prompt and Stop Response Buttons -->
+              <button id="stop-response-btn" type="button" class="material-symbols-rounded">stop_circle</button>
+              <button id="send-prompt-btn" class="material-symbols-rounded">arrow_upward</button>
+            </div>
+          </form>
+          <!-- Theme and Delete Chats Buttons -->
+          <button id="theme-toggle-btn" class="material-symbols-rounded">light_mode</button>
+          <button id="delete-chats-btn" class="material-symbols-rounded">delete</button>
+        </div>
+        <p class="disclaimer-text">A Prata.IA pode cometer erros, então sempre confira as respostas duas vezes.</p>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
