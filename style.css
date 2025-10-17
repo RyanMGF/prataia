@@ -266,6 +266,7 @@ body.chats-active .container :where(.app-header, .suggestions) {
 }
 
 .chats-container .bot-message {
+  position: relative; /* Necessário para posicionar o botão de cópia */
   margin: 9px auto;
 }
 /* Added a message bubble for bot responses for UI consistency */
@@ -278,6 +279,32 @@ body.chats-active .container :where(.app-header, .suggestions) {
 }
 .chats-container .bot-message .message-text p:only-child {
   margin: 0; /* Remove default paragraph margin if it's the only element */
+}
+
+/* Estilos para o botão de copiar */
+.chats-container .bot-message .copy-btn {
+  position: absolute;
+  right: -40px; /* Posiciona o botão fora do balão de mensagem */
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--placeholder-color);
+  opacity: 0; /* Escondido por padrão */
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.2s ease;
+}
+
+.chats-container .bot-message:hover .copy-btn {
+  opacity: 1; /* Aparece no hover */
+  visibility: visible;
 }
 .chats-container .user-message {
   flex-direction: column;

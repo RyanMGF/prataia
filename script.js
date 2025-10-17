@@ -26,8 +26,8 @@ const handleThemeToggle = () => {
 };
 
 // API Setup
-const API_KEY = "AIzaSyBS_fY6gFYRh1APxHXyO7dsTGIdZJJrPY8";
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+const API_KEY = "AIzaSyComsBEXLE5JHafeVYQk8i7WkjVn1x-r4U"; // ATENÇÃO: Em um ambiente de produção, esta chave deve ser gerenciada de forma mais segura (ex: variáveis de ambiente, proxy server).
+const API_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
 let controller, typingInterval;
 let chatHistory = [];
 let faqData = {};
@@ -152,6 +152,26 @@ const checkFAQ = (question) => {
   return null;
 };
 
+// Função para copiar o texto da mensagem do bot
+const handleCopyClick = (e) => {
+  const copyBtn = e.currentTarget;
+  // Encontra o elemento de texto da mensagem associado ao botão
+  const messageText = copyBtn.closest(".bot-message").querySelector(".message-text").textContent;
+
+  // Usa a API do Clipboard para copiar o texto
+  navigator.clipboard.writeText(messageText).then(() => {
+    // Fornece feedback visual ao usuário
+    copyBtn.textContent = "done"; // Muda o ícone para "check"
+    setTimeout(() => {
+      copyBtn.textContent = "content_copy"; // Volta ao ícone original
+    }, 1500); // Volta após 1.5 segundos
+  }).catch(err => {
+    console.error('Erro ao copiar texto: ', err);
+    // Opcional: informar ao usuário que a cópia falhou
+    alert("Não foi possível copiar a resposta.");
+  });
+};
+
 // Handle the form submission
 const handleFormSubmit = async (e) => {
   e.preventDefault();
@@ -173,7 +193,11 @@ const handleFormSubmit = async (e) => {
 
   setTimeout(async () => {
     const randomThinkingMsg = thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)];
-    const botMsgHTML = `<img class="avatar" src="logo.png" /> <p class="message-text">${randomThinkingMsg}</p>`;
+    const botMsgHTML = `
+      <img class="avatar" src="logo.png" />
+      <p class="message-text">${randomThinkingMsg}</p>
+      <button class="copy-btn material-symbols-rounded">content_copy</button>
+    `;
     const botMsgDiv = createMessageElement(botMsgHTML, "bot-message", "loading");
     chatsContainer.appendChild(botMsgDiv);
     scrollToBottom();
@@ -181,6 +205,8 @@ const handleFormSubmit = async (e) => {
     const faqAnswer = checkFAQ(userMessage);
     if (faqAnswer) {
       typingEffect(faqAnswer, botMsgDiv.querySelector(".message-text"), botMsgDiv);
+      // Adiciona o event listener ao botão de cópia
+      botMsgDiv.querySelector(".copy-btn").addEventListener("click", handleCopyClick);
       chatHistory.push({ role: "model", parts: [{ text: faqAnswer }] });
     } else {
       await generateResponse(botMsgDiv);
